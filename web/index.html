@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Orchestrator Studio</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/workflow_canvas.js" defer></script>
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <aside class="rail">
+    <a class="brand" href="/" aria-label="Trang chính">O</a>
+    <nav aria-label="Điều hướng">
+      <button data-dialog="github" aria-label="Nhập repo GitHub" title="Nhập repo GitHub">⇩</button>
+      <button data-dialog="agents" aria-label="Đội Agent" title="Đội Agent">◎</button>
+      <button data-dialog="team" aria-label="Đội nghiệp vụ" title="Đội nghiệp vụ">▦</button>
+      <button data-dialog="accounts" aria-label="Tài khoản Agent" title="Tài khoản Agent">◉</button>
+      <button data-dialog="tools" aria-label="Công cụ MCP" title="Công cụ MCP">◇</button>
+      <button data-dialog="settings" aria-label="Thiết lập dự án" title="Thiết lập dự án">⚙</button>
+    </nav>
+  </aside>
+  <main>
+    <header class="topbar">
+      <strong>Orchestrator Studio</strong>
+      <div class="actions"><select id="history" aria-label="Lịch sử lượt chạy"></select><button data-dialog="settings">Thiết lập</button></div>
+    </header>
+    <section class="intro">
+      <div><div id="mode" class="mode">Đang tải</div><h1>Điều phối Agent</h1><p id="goal"></p></div>
+      <div class="actions"><button data-dialog="github">Nhập repo GitHub</button><button data-dialog="team">Đội nghiệp vụ</button><button id="start" class="primary">Chạy demo</button></div>
+    </section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section id="merge" class="notice merge" aria-label="Duyệt merge" hidden></section>
+    <section id="metrics" class="metrics" aria-label="Tổng quan"></section>
+    <section id="team-progress" class="team-progress" aria-label="Tiến trình nghiệp vụ" hidden></section>
+    <div class="board">
+      <section class="panel flow">
+        <header class="panel-head"><div><h2>Luồng công việc</h2><p id="flow-caption">Nhiệm vụ và thứ tự phụ thuộc</p></div><div class="actions"><button id="plan">Đề xuất kế hoạch</button><button id="add">＋ Thêm việc</button></div></header>
+        <div class="canvas-toolbar"><div class="canvas-controls"><button type="button" data-zoom="out" aria-label="Thu nhỏ">−</button><output id="zoom-level">100%</output><button type="button" data-zoom="in" aria-label="Phóng to">＋</button><button type="button" data-zoom="fit">Vừa khung</button></div><span id="stream-state" class="stream-state" aria-live="polite">Bản nháp</span></div>
+        <div id="graph" class="workflow-viewport" aria-label="Canvas workflow"><div class="workflow-world"><canvas aria-hidden="true"></canvas><div class="workflow-glow" aria-hidden="true"></div><div class="workflow-nodes"></div></div></div>
+        <div id="link-summary" class="link-summary" aria-live="polite"></div>
+        <div id="canvas-tasks" class="canvas-tasks" aria-label="Các nhiệm vụ triển khai"></div>
+      </section>
+      <section class="panel inspector">
+        <header id="task-head" class="panel-head"><h2>Chi tiết nhiệm vụ</h2></header>
+        <div class="tabs"><button data-tab="config" aria-pressed="true">Cấu hình</button><button data-tab="result" aria-pressed="false">Kết quả</button></div>
+        <div id="detail"></div>
+      </section>
+      <section class="panel activity">
+      <header class="panel-head"><div><h2>Nhật ký điều phối</h2><p id="run-path"></p></div><div class="actions"><button id="integration-editor" data-vscode="" hidden>VS Code</button><span id="run-state" class="badge"></span></div></header>
+      <ol id="events"></ol>
+      </section>
+    </div>
+    <section class="panel usage-panel" aria-label="Token và quota theo Agent">
+      <header class="panel-head"><div><h2>Token và quota</h2><p>Token theo lượt chạy · quota dùng chung theo tài khoản</p></div><button id="refresh-quota">Cập nhật quota</button></header>
+      <div id="agent-usage" class="usage-scroll"></div>
+    </section>
+    <section class="panel conversations" id="conversations" hidden>
+      <header class="panel-head"><div><h2>Trao đổi giữa các Agent</h2><p>Tin nhắn theo vai trò và người nhận</p></div>
+      <select id="role-filter" aria-label="Lọc tin nhắn theo vai trò"></select></header>
+      <div id="team-documents" class="team-documents" hidden></div>
+      <ol id="team-messages" aria-live="off"></ol>
+    </section>
+  </main>
+  <dialog id="modal">
+    <form method="dialog" class="panel-head"><h2 id="modal-title"></h2><button aria-label="Đóng">×</button></form>
+    <div id="modal-body"></div>
+  </dialog>
+</body>
+</html>
