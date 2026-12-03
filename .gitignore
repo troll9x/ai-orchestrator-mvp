@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local run data, repository clones, and account credentials.
+runs/
+accounts/
+plugins/plugins.json
+plugins/github-plugins.json
+.env
+.env.*
+!.env.example
+
+# Local editor and OS files.
+.vscode/
+*.code-workspace
+.DS_Store
+Thumbs.db
